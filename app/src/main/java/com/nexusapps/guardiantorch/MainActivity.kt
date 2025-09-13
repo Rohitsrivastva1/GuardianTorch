@@ -1117,15 +1117,15 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         val contactCount = contacts.size
         
         val options = arrayOf(
-            getString(R.string.shake_settings),
-            "${getString(R.string.auto_shutdown)}: ${autoShutdownMinutes}min", 
-            getString(R.string.background_service), 
-            "${getString(R.string.emergency_contacts)}${if (contactCount > 0) " ($contactCount)" else ""}", 
-            getString(R.string.about)
+            "🔧 ${getString(R.string.shake_settings)}",
+            "⏰ ${getString(R.string.auto_shutdown)}: ${autoShutdownMinutes}min", 
+            "🔄 ${getString(R.string.background_service)}", 
+            "🚨 ${getString(R.string.emergency_contacts)}${if (contactCount > 0) " ($contactCount)" else ""}", 
+            "ℹ️ ${getString(R.string.about)}"
         )
         
         val dialog = AlertDialog.Builder(this, R.style.PremiumDialogTheme)
-            .setTitle(getString(R.string.settings))
+            .setTitle("⚙️ SETTINGS")
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> showShakeSettingsDialog()
@@ -1138,9 +1138,21 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             .create()
         
         dialog.setOnShowListener {
-            // Apply premium styling
+            // Apply premium styling with glowing effects
             dialog.window?.setBackgroundDrawableResource(R.drawable.dialog_background)
-            dialog.findViewById<android.widget.TextView>(android.R.id.title)?.setTextColor(getColor(R.color.text_primary))
+            
+            // Style the title with glowing effect
+            dialog.findViewById<android.widget.TextView>(android.R.id.title)?.apply {
+                setTextColor(getColor(R.color.glow_blue_light))
+                setShadowLayer(8f, 0f, 0f, getColor(R.color.glow_blue))
+                textSize = 18f
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+            
+            // Style the list items
+            val listView = dialog.findViewById<android.widget.ListView>(android.R.id.list)
+            listView?.divider = null
+            listView?.dividerHeight = 0
         }
         
         dialog.show()

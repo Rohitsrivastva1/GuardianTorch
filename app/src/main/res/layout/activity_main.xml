@@ -249,9 +249,10 @@
                     android:textSize="12sp"
                     android:textStyle="bold"
                     app:cornerRadius="24dp"
-                    app:backgroundTint="@color/sos_red"
-                    android:textColor="@color/text_primary"
-                    android:background="@drawable/glow_button_background" />
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/sos_button_background"
+                    android:elevation="8dp"
+                    android:shadowColor="@color/sos_red" />
 
             </LinearLayout>
 

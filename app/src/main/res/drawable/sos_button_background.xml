@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    
+    <!-- SOS button gradient with red glow -->
+    <gradient
+        android:type="linear"
+        android:angle="90"
+        android:startColor="#FFFF4444"
+        android:centerColor="#FFCC0000"
+        android:endColor="#FF880000" />
+    
+    <!-- Rounded corners -->
+    <corners android:radius="24dp" />
+    
+    <!-- Red glow border -->
+    <stroke
+        android:width="2dp"
+        android:color="#FFFF6666" />
+        
+</shape>
