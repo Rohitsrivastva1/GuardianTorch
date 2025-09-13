@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Camera permission for flashlight only - we do NOT take photos or access camera feed -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    
+    <!-- Location permissions for SOS mode -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    
+    <!-- SMS permissions for SOS alerts -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    
+    <!-- Sensor permissions -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    
+    <!-- Wake lock to keep screen on during torch use -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Background service permissions -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- Required for flashlight functionality -->
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="true" />
+    
+    <!-- Required for sensors -->
+    <uses-feature android:name="android.hardware.sensor.light" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GuardianTorch">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Widget Provider -->
+        <receiver
+            android:name=".TorchWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nexusapps.guardiantorch.TOGGLE_TORCH" />
+                <action android:name="com.nexusapps.guardiantorch.UPDATE_WIDGET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/torch_widget_info" />
+        </receiver>
+
+        <!-- Small Widget Provider -->
+        <receiver
+            android:name=".TorchWidgetSmallProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nexusapps.guardiantorch.TOGGLE_TORCH_SMALL" />
+                <action android:name="com.nexusapps.guardiantorch.UPDATE_WIDGET_SMALL" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/torch_widget_small_info" />
+        </receiver>
+
+                    <!-- Background Service -->
+                    <service
+                        android:name=".TorchBackgroundService"
+                        android:enabled="true"
+                        android:exported="false"
+                        android:foregroundServiceType="camera" />
+    </application>
+
+</manifest>

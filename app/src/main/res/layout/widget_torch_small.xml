@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background_small">
+
+    <ImageButton
+        android:id="@+id/widget_torch_button"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_flashlight_off"
+        android:background="@drawable/widget_button_background_small"
+        android:scaleType="centerInside"
+        android:padding="15dp" />
+
+    <!-- Status indicator -->
+    <View
+        android:id="@+id/widget_status_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="8dp"
+        android:background="@drawable/status_indicator"
+        android:visibility="gone" />
+
+</FrameLayout>

@@ -1,0 +1,56 @@
+GUARDIAN TORCH - PRIVACY POLICY
+
+Last Updated: [Current Date]
+
+PRIVACY COMMITMENT
+Guardian Torch is committed to protecting your privacy. This app is designed to be a simple, secure flashlight tool with no data collection or tracking.
+
+PERMISSIONS EXPLAINED
+
+1. CAMERA PERMISSION
+   - Purpose: Control the LED flashlight hardware
+   - What we do: Toggle the flash LED on/off
+   - What we DON'T do: Take photos, record videos, or access camera feed
+   - Why needed: Android requires camera permission to control flashlight hardware
+
+2. LOCATION PERMISSION
+   - Purpose: SOS emergency mode location sharing
+   - What we do: Get GPS coordinates for emergency alerts
+   - What we DON'T do: Track your location or store location data
+   - Why needed: To share your location in emergency situations
+
+3. SMS PERMISSION
+   - Purpose: Send emergency alerts with location
+   - What we do: Send SMS with your location during SOS mode
+   - What we DON'T do: Read your messages or send spam
+   - Why needed: To alert emergency contacts in crisis situations
+
+4. VIBRATE PERMISSION
+   - Purpose: Haptic feedback for shake detection
+   - What we do: Vibrate phone when shake gesture is detected
+   - What we DON'T do: Control vibration for other purposes
+   - Why needed: Provide tactile feedback for gesture controls
+
+5. WAKE_LOCK PERMISSION
+   - Purpose: Keep screen on during torch use
+   - What we do: Prevent screen from turning off while torch is active
+   - What we DON'T do: Keep screen on unnecessarily
+   - Why needed: Maintain torch control interface visibility
+
+DATA COLLECTION
+- We do NOT collect any personal data
+- We do NOT track your usage
+- We do NOT store any information
+- We do NOT share data with third parties
+- We do NOT use analytics or advertising
+
+BACKGROUND SERVICE
+- Runs only when you enable shake detection
+- Uses minimal battery and resources
+- Can be stopped anytime through settings
+- No data collection or transmission
+
+CONTACT
+If you have any privacy concerns, please contact us through the app settings.
+
+This privacy policy is simple and transparent - we believe in your right to privacy and security.
