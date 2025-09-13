@@ -1153,6 +1153,12 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             val listView = dialog.findViewById<android.widget.ListView>(android.R.id.list)
             listView?.divider = null
             listView?.dividerHeight = 0
+            
+            // Ensure all text in list items is white
+            for (i in 0 until (listView?.adapter?.count ?: 0)) {
+                val itemView = listView?.getChildAt(i)
+                itemView?.findViewById<android.widget.TextView>(android.R.id.text1)?.setTextColor(getColor(R.color.text_primary))
+            }
         }
         
         dialog.show()
@@ -1303,9 +1309,9 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
     
     private fun showEmergencyContactsDialog() {
-        val options = arrayOf("Add Emergency Contact", "View Contacts", "Test SOS Alert")
+        val options = arrayOf("➕ Add Emergency Contact", "👥 View Contacts", "🚨 Test SOS Alert")
         val dialog = AlertDialog.Builder(this, R.style.PremiumDialogTheme)
-            .setTitle("Emergency Contacts")
+            .setTitle("🚨 EMERGENCY CONTACTS")
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> showAddContactDialog()
@@ -1318,7 +1324,25 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         
         dialog.setOnShowListener {
             dialog.window?.setBackgroundDrawableResource(R.drawable.dialog_background)
-            dialog.findViewById<android.widget.TextView>(android.R.id.title)?.setTextColor(getColor(R.color.text_primary))
+            
+            // Style the title with glowing effect
+            dialog.findViewById<android.widget.TextView>(android.R.id.title)?.apply {
+                setTextColor(getColor(R.color.glow_blue_light))
+                setShadowLayer(8f, 0f, 0f, getColor(R.color.glow_blue))
+                textSize = 18f
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+            
+            // Style the list items
+            val listView = dialog.findViewById<android.widget.ListView>(android.R.id.list)
+            listView?.divider = null
+            listView?.dividerHeight = 0
+            
+            // Ensure all text in list items is white
+            for (i in 0 until (listView?.adapter?.count ?: 0)) {
+                val itemView = listView?.getChildAt(i)
+                itemView?.findViewById<android.widget.TextView>(android.R.id.text1)?.setTextColor(getColor(R.color.text_primary))
+            }
         }
         
         dialog.show()
