@@ -10,10 +10,15 @@
     <color name="text_secondary">#FFB3B3B3</color>
     <color name="text_tertiary">#FF808080</color>
     
-    <!-- Accent Colors -->
+    <!-- Accent Colors - Glowing Blue Theme -->
     <color name="accent_primary">#FF00D4FF</color>
     <color name="accent_secondary">#FF0099CC</color>
     <color name="accent_glow">#FF00D4FF</color>
+    <color name="glow_blue">#FF00B8E6</color>
+    <color name="glow_blue_light">#FF40E0FF</color>
+    <color name="glow_blue_dark">#FF0088CC</color>
+    <color name="glow_blue_alpha">#4000D4FF</color>
+    <color name="glow_blue_alpha_light">#8000D4FF</color>
     
     <!-- Status Colors -->
     <color name="success">#FF00E676</color>

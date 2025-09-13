@@ -8,7 +8,7 @@
     android:background="@color/background_primary"
     tools:context=".MainActivity">
 
-    <!-- Top Status Bar -->
+    <!-- Top Status Bar with Glowing Effect -->
     <LinearLayout
         android:id="@+id/topStatusBar"
         android:layout_width="0dp"
@@ -18,6 +18,8 @@
         android:layout_marginEnd="24dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+        android:background="@drawable/premium_card_background"
+        android:padding="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -26,16 +28,20 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="GUARDIAN TORCH"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp"
+            android:text="ADVANCED FLASHLIGHT CONTROLS"
+            android:textColor="@color/glow_blue_light"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:letterSpacing="0.1" />
+            android:letterSpacing="0.1"
+            android:shadowColor="@color/glow_blue_alpha"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="8" />
 
         <View
             android:layout_width="8dp"
             android:layout_height="8dp"
-            android:background="@drawable/status_indicator"
+            android:background="@drawable/glow_effect"
             android:visibility="gone" />
 
         <TextView
@@ -44,9 +50,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="READY"
-            android:textColor="@color/accent_primary"
+            android:textColor="@color/glow_blue_light"
             android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:shadowColor="@color/glow_blue_alpha"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="4" />
 
     </LinearLayout>
 
@@ -117,7 +127,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="20dp"
+            android:background="@drawable/premium_card_background">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -129,7 +140,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_brightness"
-                    app:tint="@color/accent_primary" />
+                    app:tint="@color/glow_blue_light" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -137,7 +148,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="12dp"
                     android:text="BRIGHTNESS"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/glow_blue"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.05" />
@@ -147,9 +158,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="100%"
-                    android:textColor="@color/accent_primary"
+                    android:textColor="@color/glow_blue_light"
                     android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:shadowColor="@color/glow_blue_alpha"
+                    android:shadowDx="0"
+                    android:shadowDy="0"
+                    android:shadowRadius="4" />
 
             </LinearLayout>
 
@@ -160,8 +175,9 @@
                 android:layout_marginTop="16dp"
                 android:max="100"
                 android:progress="100"
-                android:progressTint="@color/accent_primary"
-                android:thumbTint="@color/accent_primary" />
+                android:progressTint="@color/glow_blue"
+                android:thumbTint="@color/glow_blue"
+                android:progressBackgroundTint="@color/glow_blue_alpha" />
 
         </LinearLayout>
 
@@ -187,16 +203,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="20dp"
+            android:background="@drawable/premium_card_background">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MODE"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
+                android:text="TORCH MODES"
+                android:textColor="@color/glow_blue_light"
+                android:textSize="14sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.1" />
+                android:letterSpacing="0.1"
+                android:shadowColor="@color/glow_blue_alpha"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="4" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -214,8 +235,9 @@
                     android:textSize="12sp"
                     android:textStyle="bold"
                     app:cornerRadius="24dp"
-                    app:backgroundTint="@color/surface_secondary"
-                    android:textColor="@color/text_primary" />
+                    app:backgroundTint="@color/glow_blue_alpha"
+                    android:textColor="@color/glow_blue_light"
+                    android:background="@drawable/glow_button_background" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/sosModeButton"
@@ -227,8 +249,9 @@
                     android:textSize="12sp"
                     android:textStyle="bold"
                     app:cornerRadius="24dp"
-                    app:backgroundTint="@color/surface_secondary"
-                    android:textColor="@color/sos_red" />
+                    app:backgroundTint="@color/sos_red"
+                    android:textColor="@color/text_primary"
+                    android:background="@drawable/glow_button_background" />
 
             </LinearLayout>
 
@@ -256,16 +279,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="20dp"
+            android:background="@drawable/premium_card_background">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="EFFECTS"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
+                android:text="LIGHT EFFECTS"
+                android:textColor="@color/glow_blue_light"
+                android:textSize="14sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.1" />
+                android:letterSpacing="0.1"
+                android:shadowColor="@color/glow_blue_alpha"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="4" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -283,8 +311,9 @@
                     android:textSize="10sp"
                     android:textStyle="bold"
                     app:cornerRadius="20dp"
-                    app:backgroundTint="@color/surface_secondary"
-                    android:textColor="@color/text_primary" />
+                    app:backgroundTint="@color/glow_blue_alpha"
+                    android:textColor="@color/glow_blue_light"
+                    android:background="@drawable/glow_button_background" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/partyButton"
@@ -297,8 +326,9 @@
                     android:textSize="10sp"
                     android:textStyle="bold"
                     app:cornerRadius="20dp"
-                    app:backgroundTint="@color/surface_secondary"
-                    android:textColor="@color/text_primary" />
+                    app:backgroundTint="@color/glow_blue_alpha"
+                    android:textColor="@color/glow_blue_light"
+                    android:background="@drawable/glow_button_background" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/candleButton"
@@ -310,8 +340,9 @@
                     android:textSize="10sp"
                     android:textStyle="bold"
                     app:cornerRadius="20dp"
-                    app:backgroundTint="@color/surface_secondary"
-                    android:textColor="@color/text_primary" />
+                    app:backgroundTint="@color/glow_blue_alpha"
+                    android:textColor="@color/glow_blue_light"
+                    android:background="@drawable/glow_button_background" />
 
             </LinearLayout>
 
