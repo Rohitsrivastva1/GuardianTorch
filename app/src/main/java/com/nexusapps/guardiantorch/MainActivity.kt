@@ -1141,15 +1141,20 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
             
-            // Style the list items
+            // Style the list items after they're created
             val listView = dialog.findViewById<android.widget.ListView>(android.R.id.list)
             listView?.divider = null
             listView?.dividerHeight = 0
             
-            // Ensure all text in list items is white
-            for (i in 0 until (listView?.adapter?.count ?: 0)) {
-                val itemView = listView?.getChildAt(i)
-                itemView?.findViewById<android.widget.TextView>(android.R.id.text1)?.setTextColor(getColor(R.color.text_primary))
+            // Use post to ensure list items are created before styling
+            listView?.post {
+                for (i in 0 until (listView.adapter?.count ?: 0)) {
+                    val itemView = listView.getChildAt(i)
+                    itemView?.findViewById<android.widget.TextView>(android.R.id.text1)?.apply {
+                        setTextColor(getColor(R.color.text_primary))
+                        textSize = 14f
+                    }
+                }
             }
         }
         
@@ -1325,15 +1330,20 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
             
-            // Style the list items
+            // Style the list items after they're created
             val listView = dialog.findViewById<android.widget.ListView>(android.R.id.list)
             listView?.divider = null
             listView?.dividerHeight = 0
             
-            // Ensure all text in list items is white
-            for (i in 0 until (listView?.adapter?.count ?: 0)) {
-                val itemView = listView?.getChildAt(i)
-                itemView?.findViewById<android.widget.TextView>(android.R.id.text1)?.setTextColor(getColor(R.color.text_primary))
+            // Use post to ensure list items are created before styling
+            listView?.post {
+                for (i in 0 until (listView.adapter?.count ?: 0)) {
+                    val itemView = listView.getChildAt(i)
+                    itemView?.findViewById<android.widget.TextView>(android.R.id.text1)?.apply {
+                        setTextColor(getColor(R.color.text_primary))
+                        textSize = 14f
+                    }
+                }
             }
         }
         
