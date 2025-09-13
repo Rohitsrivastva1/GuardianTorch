@@ -1033,14 +1033,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         sendBroadcast(intent)
     }
     
-    private fun setupDialogTextColors(dialog: AlertDialog) {
-        dialog.setOnShowListener {
-            // Set text colors for better visibility on white dialogs
-            dialog.findViewById<android.widget.TextView>(android.R.id.message)?.setTextColor(getColor(R.color.text_primary))
-            dialog.findViewById<android.widget.TextView>(android.R.id.title)?.setTextColor(getColor(R.color.text_primary))
-        }
-    }
-    
     private fun loadShakeSettings() {
         val prefs = getSharedPreferences("shake_settings", Context.MODE_PRIVATE)
         shakeThreshold = prefs.getFloat("shake_threshold", DEFAULT_SHAKE_THRESHOLD)
